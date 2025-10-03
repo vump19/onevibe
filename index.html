@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upbit 코인 분석 대시보드</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Upbit 코인 분석 대시보드</h1>
+        </header>
+
+        <div class="controls">
+            <div class="control-group">
+                <label for="market">마켓:</label>
+                <select id="market">
+                    <option value="KRW-BTC">비트코인 (BTC)</option>
+                    <option value="KRW-ETH">이더리움 (ETH)</option>
+                    <option value="KRW-XRP">리플 (XRP)</option>
+                    <option value="KRW-ADA">에이다 (ADA)</option>
+                    <option value="KRW-SOL">솔라나 (SOL)</option>
+                </select>
+            </div>
+
+            <div class="control-group">
+                <label for="endDate">기준일:</label>
+                <input type="date" id="endDate">
+            </div>
+
+            <div class="control-group">
+                <label for="period">기간:</label>
+                <select id="period">
+                    <option value="7">7일</option>
+                    <option value="14">14일</option>
+                    <option value="30">30일</option>
+                    <option value="60">60일</option>
+                    <option value="100" selected>100일</option>
+                    <option value="200">200일</option>
+                </select>
+            </div>
+
+            <button id="searchBtn" class="btn-primary">조회</button>
+        </div>
+
+        <div class="loading" id="loading" style="display: none;">
+            <div class="spinner"></div>
+            <p>데이터를 불러오는 중...</p>
+        </div>
+
+        <div id="content" style="display: none;">
+            <!-- 통계 요약 -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>현재가</h3>
+                    <p class="stat-value" id="currentPrice">-</p>
+                    <p class="stat-change" id="priceChange">-</p>
+                </div>
+                <div class="stat-card">
+                    <h3>최고가</h3>
+                    <p class="stat-value" id="highPrice">-</p>
+                    <p class="stat-sub" id="highDate">-</p>
+                </div>
+                <div class="stat-card">
+                    <h3>최저가</h3>
+                    <p class="stat-value" id="lowPrice">-</p>
+                    <p class="stat-sub" id="lowDate">-</p>
+                </div>
+                <div class="stat-card">
+                    <h3>평균 거래량</h3>
+                    <p class="stat-value" id="avgVolume">-</p>
+                    <p class="stat-sub">BTC</p>
+                </div>
+                <div class="stat-card">
+                    <h3>총 변동률</h3>
+                    <p class="stat-value" id="totalChangeRate">-</p>
+                    <p class="stat-sub">기간 내</p>
+                </div>
+                <div class="stat-card">
+                    <h3>변동성</h3>
+                    <p class="stat-value" id="volatility">-</p>
+                    <p class="stat-sub">표준편차</p>
+                </div>
+            </div>
+
+            <!-- 차트 영역 -->
+            <div class="chart-container">
+                <h2>가격 차트</h2>
+                <canvas id="priceChart"></canvas>
+            </div>
+
+            <div class="chart-container">
+                <h2>거래량 차트</h2>
+                <canvas id="volumeChart"></canvas>
+            </div>
+
+            <div class="chart-container">
+                <h2>일별 변동률 차트</h2>
+                <canvas id="changeRateChart"></canvas>
+            </div>
+
+            <!-- 추가 분석 정보 -->
+            <div class="analysis-grid">
+                <div class="analysis-card">
+                    <h3>이동평균선 분석</h3>
+                    <div class="analysis-content">
+                        <p><strong>MA7:</strong> <span id="ma7">-</span></p>
+                        <p><strong>MA20:</strong> <span id="ma20">-</span></p>
+                        <p><strong>MA50:</strong> <span id="ma50">-</span></p>
+                        <p class="analysis-desc" id="maAnalysis">-</p>
+                    </div>
+                </div>
+
+                <div class="analysis-card">
+                    <h3>추세 분석</h3>
+                    <div class="analysis-content">
+                        <p><strong>현재 추세:</strong> <span id="trend">-</span></p>
+                        <p><strong>상승일:</strong> <span id="upDays">-</span></p>
+                        <p><strong>하락일:</strong> <span id="downDays">-</span></p>
+                        <p class="analysis-desc" id="trendAnalysis">-</p>
+                    </div>
+                </div>
+
+                <div class="analysis-card">
+                    <h3>거래량 분석</h3>
+                    <div class="analysis-content">
+                        <p><strong>최대 거래량:</strong> <span id="maxVolume">-</span></p>
+                        <p><strong>평균 대비:</strong> <span id="volumeRatio">-</span></p>
+                        <p class="analysis-desc" id="volumeAnalysis">-</p>
+                    </div>
+                </div>
+
+                <div class="analysis-card">
+                    <h3>가격 범위</h3>
+                    <div class="analysis-content">
+                        <p><strong>가격 변동폭:</strong> <span id="priceRange">-</span></p>
+                        <p><strong>현재가 위치:</strong> <span id="pricePosition">-</span></p>
+                        <p class="analysis-desc" id="rangeAnalysis">-</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
